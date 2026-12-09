@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Pharmacy Stock{% endblock %}
+
+{% block content %}
+<section class="home-hero bg-primary text-white rounded-4 shadow p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-primary mb-3">PHARMACY STOCK MANAGEMENT</span>
+            <h1 class="display-5 fw-bold">Your inventory, under control.</h1>
+            <p class="lead text-white-50 mb-4">
+                Track medicines, manage stock movements, and keep supplier information in one place.
+            </p>
+            <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg text-primary fw-semibold me-2">
+                Open dashboard
+            </a>
+            <a href="{% url 'medicine_add' %}" class="btn btn-outline-light btn-lg">
+                Add medicine
+            </a>
+        </div>
+        <div class="col-lg-4">
+            <div class="bg-white bg-opacity-10 rounded-4 p-4">
+                <p class="text-uppercase small fw-semibold text-white-50 mb-3">Inventory snapshot</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Medicines</span>
+                    <span class="fs-4 fw-bold">{{ total_medicines }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Units in stock</span>
+                    <span class="fs-4 fw-bold">{{ total_stock }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Suppliers</span>
+                    <span class="fs-4 fw-bold">{{ supplier_count }}</span>
+                </div>
+                <hr class="border-light opacity-25">
+                <a href="{% url 'stock_history' %}" class="link-light">Review stock history</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card home-card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+                <span class="badge rounded-pill bg-primary-subtle text-primary mb-3">MEDICINES</span>
+                <h2 class="h4">Manage your medicines</h2>
+                <p class="text-secondary">Review medicine details, suppliers, prices, expiry dates, and quantities.</p>
+                <a href="{% url 'medicine_list' %}" class="btn btn-outline-primary">View medicines</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card home-card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+                <span class="badge rounded-pill bg-success-subtle text-success mb-3">STOCK CONTROL</span>
+                <h2 class="h4">Record a stock movement</h2>
+                <p class="text-secondary">Log incoming deliveries or outgoing stock and keep a complete history.</p>
+                <a href="{% url 'stock_in' %}" class="btn btn-primary me-2">Stock in</a>
+                <a href="{% url 'stock_out' %}" class="btn btn-outline-primary">Stock out</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

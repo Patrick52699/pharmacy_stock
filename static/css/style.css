@@ -1,0 +1,309 @@
+:root {
+    --bs-primary: #176b70;
+    --bs-primary-rgb: 23, 107, 112;
+    --bs-primary-text-emphasis: #12494d;
+    --bs-primary-bg-subtle: #e2f0ef;
+    --bs-primary-border-subtle: #bfdad8;
+    --bs-success: #287a5b;
+    --bs-success-rgb: 40, 122, 91;
+    --bs-danger: #b5474f;
+    --bs-danger-rgb: 181, 71, 79;
+    --bs-warning: #c18422;
+    --bs-warning-rgb: 193, 132, 34;
+    --bs-body-color: #243746;
+    --bs-body-bg: #f3f6f7;
+    --pharmacy-navy: #15364f;
+    --pharmacy-teal: #176b70;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f3f6f7;
+    color: #243746;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+main {
+    min-height: calc(100vh - 5rem);
+}
+
+.form-label {
+    color: #344e5f;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-color: #d7e1e6;
+    border-radius: 0.65rem;
+    min-height: 2.8rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+textarea.form-control {
+    min-height: auto;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #4b9998;
+    box-shadow: 0 0 0 0.22rem rgba(23, 107, 112, 0.14);
+}
+
+.alert {
+    border: 0;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.25rem 0.9rem rgba(21, 54, 79, 0.06);
+}
+
+.alert-success {
+    background-color: #e7f3ed;
+    color: #245b43;
+}
+
+.alert-danger {
+    background-color: #f9e9e9;
+    color: #87363c;
+}
+
+.site-navbar {
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e4ebee;
+    box-shadow: 0 4px 18px rgba(21, 54, 79, 0.07);
+    backdrop-filter: blur(12px);
+}
+
+.site-navbar .nav-link {
+    border-radius: 0.55rem;
+    color: #536979;
+    font-size: 0.94rem;
+    font-weight: 500;
+    margin: 0 0.12rem;
+    padding: 0.65rem 0.78rem;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+    background-color: #f0f6f6;
+    color: var(--pharmacy-teal);
+    transform: translateY(-1px);
+}
+
+.site-navbar .nav-link.active {
+    background-color: #e8f3f2;
+    color: #155e63;
+    font-weight: 600;
+}
+
+.brand-mark {
+    align-items: center;
+    background: linear-gradient(145deg, #1d7d80, #15576a);
+    border-radius: 0.7rem;
+    box-shadow: 0 5px 12px rgba(23, 107, 112, 0.2);
+    color: #fff;
+    display: inline-flex;
+    font-size: 1.65rem;
+    font-weight: 500;
+    height: 2.45rem;
+    justify-content: center;
+    line-height: 1;
+    width: 2.45rem;
+}
+
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-copy strong {
+    color: var(--pharmacy-navy);
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.brand-copy small {
+    color: #718592;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    margin-top: 0.25rem;
+}
+
+.navbar-toggler {
+    border-color: #dce6e9;
+    border-radius: 0.65rem;
+    padding: 0.45rem 0.6rem;
+}
+
+.dropdown-menu {
+    border: 1px solid #e4ebee;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.75rem 1.75rem rgba(21, 54, 79, 0.12);
+    padding: 0.45rem;
+}
+
+.dropdown-item {
+    border-radius: 0.45rem;
+    color: #405768;
+    padding: 0.55rem 0.75rem;
+    transition: background-color 160ms ease, color 160ms ease, padding-left 160ms ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #e8f3f2;
+    color: #155e63;
+    padding-left: 0.95rem;
+}
+
+.nav-cta {
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.58rem 0.9rem;
+    white-space: nowrap;
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+    box-shadow: 0 5px 12px rgba(23, 107, 112, 0.2);
+    transform: translateY(-1px);
+}
+
+.nav-cta.active {
+    background-color: #12585c;
+    border-color: #12585c;
+}
+
+main {
+    animation: page-enter 220ms ease-out both;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.home-hero {
+    background-image:
+        radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.16), transparent 28%),
+        linear-gradient(120deg, var(--pharmacy-navy), var(--pharmacy-teal));
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #176b70;
+    --bs-btn-border-color: #176b70;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #12585c;
+    --bs-btn-hover-border-color: #12585c;
+    --bs-btn-active-bg: #104c50;
+    --bs-btn-active-border-color: #104c50;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #176b70;
+    --bs-btn-border-color: #176b70;
+    --bs-btn-hover-bg: #176b70;
+    --bs-btn-hover-border-color: #176b70;
+    --bs-btn-active-bg: #12585c;
+    --bs-btn-active-border-color: #12585c;
+}
+
+.btn-success {
+    --bs-btn-bg: #287a5b;
+    --bs-btn-border-color: #287a5b;
+    --bs-btn-hover-bg: #206549;
+    --bs-btn-hover-border-color: #206549;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #b5474f;
+    --bs-btn-border-color: #b5474f;
+    --bs-btn-hover-bg: #b5474f;
+    --bs-btn-hover-border-color: #b5474f;
+}
+
+.home-card {
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1rem rgba(21, 54, 79, 0.06);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn {
+    font-weight: 600;
+}
+
+.home-card:hover {
+    box-shadow: 0 0.75rem 1.75rem rgba(21, 54, 79, 0.12) !important;
+    transform: translateY(-3px);
+}
+
+.card {
+    border-radius: 0.9rem;
+}
+
+.table thead th {
+    color: #506575;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    main {
+        animation: none;
+    }
+
+    .site-navbar .nav-link,
+    .dropdown-item,
+    .nav-cta {
+        transition: none;
+    }
+
+    .site-navbar .nav-link:hover,
+    .nav-cta:hover,
+    .nav-cta:focus-visible {
+        transform: none;
+    }
+
+    .home-card {
+        transition: none;
+    }
+
+    @media (max-width: 767.98px) {
+        .site-navbar .navbar-collapse {
+            padding: 0.75rem 0 0.4rem;
+        }
+
+        .site-navbar .nav-link {
+            margin: 0.1rem 0;
+        }
+
+        .nav-cta {
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+    }
+
+    .home-card:hover {
+        transform: none;
+    }
+}

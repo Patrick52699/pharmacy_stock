@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - Pharmacy Stock{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="mb-4">
+            <p class="text-uppercase small fw-semibold text-primary mb-1">Stock control</p>
+            <h1 class="h2">{{ page_title }}</h1>
+            {% if movement_type == 'IN' %}
+            <p class="text-secondary">Record a delivery or other increase to a medicine's quantity.</p>
+            {% else %}
+            <p class="text-secondary">Record dispensed, damaged, or otherwise removed stock.</p>
+            {% endif %}
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                {% if has_medicines %}
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                        <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn {% if movement_type == 'IN' %}btn-success{% else %}btn-danger{% endif %}">
+                        Save {{ page_title|lower }}
+                    </button>
+                    <a href="{% url 'stock_history' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+                {% else %}
+                <p class="text-secondary">Add a medicine before recording stock movements.</p>
+                <a href="{% url 'medicine_add' %}" class="btn btn-primary">Add medicine</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

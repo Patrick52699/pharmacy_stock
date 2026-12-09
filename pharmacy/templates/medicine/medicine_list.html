@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Medicines - Pharmacy Stock{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="text-uppercase small fw-semibold text-primary mb-1">Inventory</p>
+        <h1 class="h2 mb-0">Medicines</h1>
+    </div>
+    <a href="{% url 'medicine_add' %}" class="btn btn-primary">Add medicine</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Medicine</th>
+                    <th>Category</th>
+                    <th>Supplier</th>
+                    <th>Quantity</th>
+                    <th>Selling price</th>
+                    <th>Expiry date</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for medicine in medicines %}
+                <tr>
+                    <td class="fw-semibold">{{ medicine.name }}</td>
+                    <td>{{ medicine.category }}</td>
+                    <td>{{ medicine.supplier.name }}</td>
+                    <td>
+                        {% if medicine.quantity <= low_stock_threshold %}
+                        <span class="badge text-bg-warning">{{ medicine.quantity }} low</span>
+                        {% else %}
+                        <span class="badge text-bg-success">{{ medicine.quantity }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ medicine.selling_price|floatformat:2 }}</td>
+                    <td>{{ medicine.expiry_date|date:"M j, Y" }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'medicine_edit' medicine.pk %}" class="btn btn-sm btn-outline-secondary">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-5">
+                        <h2 class="h5">No medicines yet</h2>
+                        <p class="text-secondary">Add a medicine to start tracking inventory.</p>
+                        <a href="{% url 'medicine_add' %}" class="btn btn-primary">Add your first medicine</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

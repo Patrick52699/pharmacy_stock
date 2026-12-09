@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pharmacy Stock Management{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-light site-navbar sticky-top">
+    <div class="container-fluid px-3 px-lg-5">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'dashboard' %}">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy">
+                <strong>Pharmacy Stock</strong>
+                <small>INVENTORY MANAGEMENT</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav mx-md-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}"
+                       href="{% url 'index' %}"
+                       {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                       href="{% url 'dashboard' %}"
+                       {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'medicine_list' or request.resolver_match.url_name == 'medicine_add' or request.resolver_match.url_name == 'medicine_edit' %}active{% endif %}"
+                       href="{% url 'medicine_list' %}">Medicines</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'stock_in' or request.resolver_match.url_name == 'stock_out' or request.resolver_match.url_name == 'stock_history' %}active{% endif %}"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Stock</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{% url 'stock_in' %}">Stock in</a></li>
+                        <li><a class="dropdown-item" href="{% url 'stock_out' %}">Stock out</a></li>
+                        <li><a class="dropdown-item" href="{% url 'stock_history' %}">Stock history</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'supplier_list' %}active{% endif %}"
+                       href="{% url 'supplier_list' %}">Suppliers</a>
+                </li>
+            </ul>
+            <a class="btn btn-primary nav-cta {% if request.resolver_match.url_name == 'add_supplier' %}active{% endif %}"
+               href="{% url 'add_supplier' %}"
+               {% if request.resolver_match.url_name == 'add_supplier' %}aria-current="page"{% endif %}>
+                <span aria-hidden="true">+</span> Add supplier
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    {% if messages %}
+    <div aria-live="polite" aria-atomic="true">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="status">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Supplier - Pharmacy Stock{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="card shadow p-4">
+        <h3 class="mb-4">Add New Supplier</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Supplier Name</label>
+                <input type="text" name="name" class="form-control"
+                       placeholder="Enter supplier name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Telephone</label>
+                <input type="text" name="telephone" class="form-control"
+                       placeholder="Enter telephone number" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control"
+                          rows="3" placeholder="Enter address" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Supplier
+            </button>
+
+            <a href="{% url 'supplier_list' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
